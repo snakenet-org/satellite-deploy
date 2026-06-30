@@ -1,0 +1,23 @@
+name: 'Satellite Deploy'
+description: 'A custom action to deploy code to a satellite server via REST API'
+inputs:
+  environment:
+    description: 'The target environment for deployment (e.g., production, staging)'
+    required: true
+    default: 'staging'
+  api_domain:
+    description: 'The base domain of the external REST API (e.g., ://yoursite.com)'
+    required: true
+  satellite_token:
+    description: 'The authentication token for X-Satellite-Token'
+    required: true
+  deployment_token:
+    description: 'The authentication token for X-Deployment-Token'
+    required: true
+outputs:
+  status:
+    description: 'The final status of the deployment'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+
