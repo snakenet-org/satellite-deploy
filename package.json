@@ -15,8 +15,11 @@
   ],
   "author": "Marc Fiedler <dev@snakenet.org>",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "@actions/core": "^3.0.1"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.44.1"
   }
 }

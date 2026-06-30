@@ -1,21 +1,27 @@
-const core = require('@actions/core');
+import * as core from '@actions/core';
 
 async function run() {
   try {
     // 1. Get input values from the workflow
-    const apiDomain = core.getInput('domain').replace(/^(https?:\/\/)?/, 'https://'); // Ensure HTTPS
-    const satelliteToken = core.getInput('satellite_token');
-    const deploymentToken = core.getInput('deployment_token');
-    const image = core.getInput('image');
-    const version = core.getInput('version');
+    const domain = core.getInput('domain', { required: true });
+    const satelliteToken = core.getInput('satellite_token', { required: true });
+    const deploymentToken = core.getInput('deployment_token', { required: true });
+    const image = core.getInput('image', { required: true });
+    const version = core.getInput('version', { required: true });
 
-    console.log(`Starting satellite deployment to [${apiDomain}] for ${image}:${tag}...`);
+    core.setSecret(satelliteToken);
+    core.setSecret(deploymentToken);
+
+    // Ensure the domain carries a scheme, defaulting to HTTPS
+    const apiDomain = domain.replace(/^(https?:\/\/)?/, 'https://');
+
+    console.log(`Starting satellite deployment to [${apiDomain}] for ${image}:${version}...`);
 
     // 2. Prepare the REST API request
     const apiUrl = `${apiDomain}/api/v1/deploy`;
     const payload = {
       images: [
-        {image: image, version: version}
+        { name: image, version: version }
       ]
     };
 
@@ -39,10 +45,12 @@ async function run() {
     const data = await response.json();
     console.log('API Response received successfully:', JSON.stringify(data));
 
-    // 5. Set the output variable
+    // 5. Set the output variables
     core.setOutput('status', 'success');
-    console.log(`Deployment to ${environment} completed successfully!`);
-    
+    core.setOutput('deployment_id', data.deployment_id ?? '');
+    core.setOutput('run_id', data.run_id ?? '');
+    console.log(`Deployment to [${apiDomain}] completed successfully (run_id: ${data.run_id})!`);
+
   } catch (error) {
     // Fail the GitHub Action step if anything goes wrong
     core.setFailed(`Deployment failed: ${error.message}`);
@@ -50,4 +58,3 @@ async function run() {
 }
 
 run();
-

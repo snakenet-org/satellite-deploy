@@ -2,7 +2,7 @@ name: 'Satellite Deploy'
 description: 'A custom action to auto-deploy images via snakeNet satellite servers REST API'
 inputs:
   domain:
-    description: 'The base domain of the satellite REST API (e.g., ://yoursite.com)'
+    description: 'The base domain of the satellite REST API (e.g., yoursite.com). Defaults to HTTPS if no scheme is given.'
     required: true
   satellite_token:
     description: 'The authentication token for X-Satellite-Token'
@@ -19,6 +19,10 @@ inputs:
 outputs:
   status:
     description: 'The final status of the deployment'
+  deployment_id:
+    description: 'The Git-Ops task ID the deployment was triggered for'
+  run_id:
+    description: 'The ID of this deployment run (used to trace logs and for rollback)'
 runs:
   using: 'node20'
   main: 'dist/index.js'
