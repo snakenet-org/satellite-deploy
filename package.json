@@ -6,8 +6,14 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "snakeNet",
+    "Satellite",
+    "Git-Ops",
+    "CI/CD",
+    "Autodeploy"
+  ],
+  "author": "Marc Fiedler <dev@snakenet.org>",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

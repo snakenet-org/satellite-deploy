@@ -3,18 +3,20 @@ const core = require('@actions/core');
 async function run() {
   try {
     // 1. Get input values from the workflow
-    const environment = core.getInput('environment');
-    const apiDomain = core.getInput('api_domain').replace(/^(https?:\/\/)?/, 'https://'); // Ensure HTTPS
+    const apiDomain = core.getInput('domain').replace(/^(https?:\/\/)?/, 'https://'); // Ensure HTTPS
     const satelliteToken = core.getInput('satellite_token');
     const deploymentToken = core.getInput('deployment_token');
+    const image = core.getInput('image');
+    const version = core.getInput('version');
 
-    console.log(`Starting satellite deployment to [${environment}] via ${apiDomain}...`);
+    console.log(`Starting satellite deployment to [${apiDomain}] for ${image}:${tag}...`);
 
     // 2. Prepare the REST API request
     const apiUrl = `${apiDomain}/api/v1/deploy`;
     const payload = {
-      environment: environment,
-      deployed_at: new Date().toISOString()
+      images: [
+        {image: image, version: version}
+      ]
     };
 
     // 3. Make the external HTTPS request

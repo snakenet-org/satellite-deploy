@@ -5,13 +5,13 @@
 [![GitHub License](https://shields.io)](LICENSE)
 [![Maintenance](https://shields.io)](https://github.com)
 
-A custom, high-performance JavaScript GitHub Action to deploy code to your external satellite servers via a secure REST API. Compatible with Linux, macOS, and Windows runners.
+A custom, high-performance JavaScript GitHub Action to auto-deploy images via the snakenet satellite servers secure REST API. Compatible with Linux, macOS, and Windows runners.
 
 ## 🚀 Features
 
 - **Blazing Fast**: Built with Node.js 20, executing in seconds without Docker overhead.
 - **Secure**: Supports custom header token authentication (`X-Satellite-Token` and `X-Deployment-Token`).
-- **Flexible**: Seamlessly target staging, production, or preview environments.
+- **Automated**: Fully automated deployments for small to medium projects
 
 ---
 
@@ -21,10 +21,11 @@ A custom, high-performance JavaScript GitHub Action to deploy code to your exter
 
 | Input | Description | Required | Default |
 | :--- | :--- | :---: | :--- |
-| `environment` | The target environment for deployment (e.g., `production`, `staging`). | **Yes** | `'staging'` |
 | `api_domain` | The base domain of your external REST API. | **Yes** | N/A |
 | `satellite_token` | Secure authentication token mapped to `X-Satellite-Token`. | **Yes** | N/A |
 | `deployment_token` | Secure authentication token mapped to `X-Deployment-Token`. | **Yes** | N/A |
+| `image` | The full image name (e.g., `nginx/apline`). | **Yes** | N/A |
+| `version` | Target image version (e.g., `latest`). | **Yes** | N/A |
 
 ### Outputs
 
@@ -55,12 +56,13 @@ jobs:
 
       - name: Execute Satellite Deployment
         id: satellite_deploy
-        uses: YOUR_GITHUB_USERNAME/satellite-deploy@v1
+        uses: snakenet-org/satellite-deploy@v1
         with:
-          environment: 'production'
           api_domain: '://yoursatelliteserver.com'
           satellite_token: \${{ secrets.SATELLITE_AUTH_TOKEN }}
           deployment_token: \${{ secrets.DEPLOYMENT_AUTH_TOKEN }}
+          image: 'nginx/alpine'
+          version: 'latest'
 
       - name: Print Deployment Status
         run: echo "Deployment ended with status:\${{ steps.satellite_deploy.outputs.status }}"
