@@ -1,7 +1,8 @@
 name: 'Satellite Deploy'
 description: 'A custom action to auto-deploy images via snakeNet satellite servers REST API'
-icon: activity
-color: purple
+branding:
+  icon: 'activity'
+  color: 'purple'
 inputs:
   domain:
     description: 'The base domain of the satellite REST API (e.g., yoursite.com). Defaults to HTTPS if no scheme is given.'
